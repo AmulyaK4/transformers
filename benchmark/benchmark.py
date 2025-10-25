@@ -186,7 +186,7 @@ def combine_summaries(summaries):
 
         if commit not in combined[model][config]:
             combined[model][config][commit] = {"metrics": summary["metrics"]}
-
+        print(f"Adding summary for model {model}, config {config}, commit {commit}") 
     with open(os.path.join(exp_run_dir, "summary.json"), "w") as fp:
         json.dump(combined, fp, indent=4)
 
